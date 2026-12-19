@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Muskan Commerce interactive sales dashboard">
+  <title>Muskan Commerce — Sales Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="table.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="logo" href="#" aria-label="Muskan Commerce home">
+        <span class="logo-mark">M</span>
+        <span>Muskan<span>Commerce</span></span>
+      </a>
+
+      <nav class="side-nav" aria-label="Dashboard navigation">
+        <p>Workspace</p>
+        <a class="active" href="#overview" data-view="Overview"><span class="nav-icon">⌁</span>Overview</a>
+        <a href="#orders" data-view="Orders"><span class="nav-icon">▤</span>Orders<span class="nav-badge">12</span></a>
+        <a href="#top-products" data-view="Products"><span class="nav-icon">◇</span>Products</a>
+        <a href="#orders" data-view="Customers"><span class="nav-icon">◎</span>Customers</a>
+        <p>Management</p>
+        <a href="#sales-performance" data-view="Analytics"><span class="nav-icon">▥</span>Analytics</a>
+        <a href="#settings" data-view="Settings"><span class="nav-icon">⚙</span>Settings</a>
+      </nav>
+
+      <div class="sidebar-promo">
+        <span class="promo-icon">↗</span>
+        <strong>Grow faster</strong>
+        <small>Explore smart sales insights.</small>
+        <button id="viewReport" type="button">View report</button>
+      </div>
+
+      <div class="account">
+        <div class="account-avatar">MN</div>
+        <div><strong>Muskan Noor</strong><small>Administrator</small></div>
+        <button id="accountMenu" type="button" aria-label="Account menu">⋮</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Open navigation">☰</button>
+
+        <div class="search">
+          <span>⌕</span>
+          <input id="globalSearch" type="search" placeholder="Search orders, customers..." aria-label="Search">
+          <kbd>⌘ K</kbd>
+        </div>
+
+        <div class="top-actions">
+          <button class="icon-button" id="themeToggle" type="button" aria-label="Toggle color theme">☀</button>
+          <button class="icon-button notification" id="notificationButton" type="button" aria-label="Notifications">♢<i></i></button>
+          <button class="add-button" id="openOrderModal" type="button"><span>＋</span> New order</button>
+        </div>
+      </header>
+
+      <div class="content" id="overview">
+        <section class="page-heading">
+          <div>
+            <p>FRIDAY, 18 DECEMBER 2026</p>
+            <h1>Sales overview</h1>
+            <span>Here’s how your store is performing today.</span>
+          </div>
+
+          <label class="period-control">
+            <span>Period</span>
+            <select id="periodSelect" aria-label="Chart period">
+              <option value="7">Last 7 days</option>
+              <option value="30" selected>Last 30 days</option>
+              <option value="90">Last 90 days</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="kpi-grid" aria-label="Key performance indicators">
+          <article class="kpi-card accent-cyan">
+            <div class="kpi-top"><span class="kpi-icon">↗</span><small>vs last month</small></div>
+            <p>Total revenue</p>
+            <h2 id="revenueKpi">$48,295</h2>
+            <div class="trend up">↑ 18.2%</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top"><span class="kpi-icon coral">◇</span><small>vs last month</small></div>
+            <p>Orders</p>
+            <h2 id="ordersKpi">1,429</h2>
+            <div class="trend up">↑ 12.5%</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top"><span class="kpi-icon lime">◎</span><small>vs last month</small></div>
+            <p>New customers</p>
+            <h2 id="customersKpi">842</h2>
+            <div class="trend up">↑ 8.1%</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-top"><span class="kpi-icon amber">◫</span><small>vs last month</small></div>
+            <p>Conversion</p>
+            <h2 id="conversionKpi">3.84%</h2>
+            <div class="trend down">↓ 0.4%</div>
+          </article>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel sales-panel" id="sales-performance">
+            <div class="panel-head">
+              <div><p>REVENUE</p><h3>Sales performance</h3></div>
+              <div class="legend">
+                <span><i class="cyan-dot"></i>Revenue</span>
+                <span><i class="coral-dot"></i>Orders</span>
+              </div>
+            </div>
+
+            <div class="chart-summary">
+              <strong id="chartTotal">$48.3K</strong>
+              <span class="trend up">↑ 18.2%</span>
+            </div>
+
+            <div class="chart-wrap">
+              <div class="chart-y"><span>$12k</span><span>$8k</span><span>$4k</span><span>$0</span></div>
+              <svg id="salesChart" viewBox="0 0 700 230" role="img" aria-label="Sales chart"></svg>
+            </div>
+          </article>
+
+          <article class="panel category-panel">
+            <div class="panel-head">
+              <div><p>CATEGORIES</p><h3>Sales by category</h3></div>
+              <button type="button" aria-label="More category options">•••</button>
+            </div>
+
+            <div class="donut-area">
+              <div class="donut"><div><strong>100%</strong><small>Sales</small></div></div>
+              <div class="category-list">
+                <div><span><i class="c1"></i>Fashion</span><strong>42%</strong></div>
+                <div><span><i class="c2"></i>Electronics</span><strong>28%</strong></div>
+                <div><span><i class="c3"></i>Home</span><strong>18%</strong></div>
+                <div><span><i class="c4"></i>Other</span><strong>12%</strong></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel goals-panel">
+            <div class="panel-head">
+              <div><p>MONTHLY TARGET</p><h3>Sales goal</h3></div>
+            </div>
+
+            <div class="goal-ring" style="--progress:76">
+              <div><strong>76%</strong><small>achieved</small></div>
+            </div>
+
+            <div class="goal-details">
+              <div><small>Target</small><strong>$60,000</strong></div>
+              <div><small>Remaining</small><strong>$11,705</strong></div>
+            </div>
+          </article>
+
+          <article class="panel top-products" id="top-products">
+            <div class="panel-head">
+              <div><p>PERFORMANCE</p><h3>Top products</h3></div>
+              <a href="#">View all</a>
+            </div>
+
+            <div class="product-list">
+              <div class="product-row">
+                <span class="product-thumb">01</span>
+                <div><strong>Cloud headphones</strong><small>Accessories</small></div>
+                <b>$8,920</b>
+              </div>
+
+              <div class="product-row">
+                <span class="product-thumb coral-bg">02</span>
+                <div><strong>Runner sneakers</strong><small>Fashion</small></div>
+                <b>$7,460</b>
+              </div>
+
+              <div class="product-row">
+                <span class="product-thumb lime-bg">03</span>
+                <div><strong>Smart desk lamp</strong><small>Home</small></div>
+                <b>$5,130</b>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel orders-panel" id="orders">
+          <div class="panel-head table-head">
+            <div><p>RECENT ACTIVITY</p><h3>Latest orders</h3></div>
+
+            <div class="table-actions">
+              <label class="table-search">
+                <span>⌕</span>
+                <input id="orderSearch" type="search" placeholder="Search orders">
+              </label>
+
+              <select id="statusFilter" aria-label="Filter by status">
+                <option value="all">All status</option>
+                <option value="Completed">Completed</option>
+                <option value="Processing">Processing</option>
+                <option value="Pending">Pending</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Order</th>
+                  <th>Customer</th>
+                  <th>Date</th>
+                  <th>Amount</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="ordersTable"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="orderModal">
+    <form id="orderForm" method="dialog">
+      <div class="modal-head">
+        <div><p>CREATE RECORD</p><h2>New order</h2></div>
+        <button class="modal-close" type="button" aria-label="Close">×</button>
+      </div>
+
+      <label>
+        Customer name
+        <input name="customer" required placeholder="Customer name">
+      </label>
+
+      <label>
+        Amount
+        <input name="amount" required type="number" min="1" placeholder="0.00">
+      </label>
+
+      <label>
+        Status
+        <select name="status">
+          <option>Processing</option>
+          <option>Pending</option>
+          <option>Completed</option>
+        </select>
+      </label>
+
+      <div class="modal-actions">
+        <button class="cancel-button" type="button">Cancel</button>
+        <button class="submit-button" type="submit">Create order</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="popover" id="accountPopover" hidden>
+    <strong>Muskan Noor</strong>
+    <button type="button" id="settingsAction">Profile &amp; settings</button>
+  </div>
+
+  <script src="table.js"></script>
+</body>
+</html>
